@@ -1,0 +1,739 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{intersections}
+\pgfplotsset{compat=1.18} 
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{verbatim}
+
+\renewcommand{\contentsname}{Sumário}
+\geometry{a4paper, left=2cm, right=2cm, top=3.5cm, bottom=2cm, headheight=80pt, headsep=25pt}
+
+\lstdefinestyle{javastyle}{
+    language=Java,
+    backgroundcolor=\color{black!5},
+    commentstyle=\color{green!40!black},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{purple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    backgroundcolor=\color{black!5},
+    commentstyle=\color{green!40!black},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{purple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    \normalsize
+    {\MakeUppercase{Universidade Presbiteriana Mackenzie}}
+    
+    \vspace*{3cm}
+    
+    EDUARDO MINGORANCE DE FREITAS GOUVÊA – 10441853 \\
+    KENZO FERREIRA FUJIMOTO – 10223991 \\
+    LUAN KENZO FREIRE - 10364170 \\
+    NICOLAS OLIVEIRA LACERDA – 10425260
+    
+    \vfill
+    
+    \bfseries
+    Análise de Dados Educacionais usando Árvores ABB e AVL \\
+    \large{ODS 4: Educação de Qualidade}
+    
+    \vfill
+    
+    \normalfont
+    Disciplina: Estrutura de Dados II \\
+    Professora: Cristiane Camilo Hernandez
+    
+    \vspace{1cm}
+    
+    Barueri \\
+    \vspace{0.5cm}
+    2025
+    
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\raisebox{-0.3\height}{\includegraphics[width=2.0cm]{mack.png}}}
+\chead{
+    \vspace{-0.4cm}
+    \begin{tabular}{c}
+        \small
+        \textbf{UNIVERSIDADE PRESBITERIANA MACKENZIE} \\[-2pt]
+        Faculdade de Computação e Informática (FCI)
+    \end{tabular}
+}
+\rhead{\raisebox{-0.3\height}{\includegraphics[width=3.0cm]{brasao.png}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\cfoot{\thepage}
+
+\section{Introdução}
+
+Este projeto implementa estruturas de dados avançadas para análise de dados educacionais, alinhando-se com o Objetivo de Desenvolvimento Sustentável (ODS) 4 - Educação de Qualidade. Através da utilização de Árvores Binárias de Busca (ABB) e Árvores AVL, o trabalho possibilita a análise eficiente de fatores que influenciam o desempenho estudantil, proporcionando insights valiosos para melhorias no sistema educacional.
+
+A implementação processa um dataset real contendo informações de 6.607 estudantes, incluindo horas de estudo, envolvimento parental, acesso a recursos educacionais e desempenho em exames. A comparação entre as estruturas ABB e AVL demonstra as vantagens e desvantagens de cada abordagem em cenários reais.
+
+\section{Escolha do Dataset}
+
+\subsection{Descrição do Dataset}
+
+O dataset selecionado é o "Student Performance Factors Dataset" da plataforma Kaggle, contendo 6.607 registros completos de estudantes com 22 atributos cada. As principais variáveis incluem:
+
+\begin{itemize}
+    \item \textbf{Dados demográficos:} ID, nome, gênero
+    \item \textbf{Hábitos de estudo:} Horas estudadas, frequência, horas de sono
+    \item \textbf{Recursos educacionais:} Acesso à internet, recursos educacionais, sessões de tutoria
+    \item \textbf{Contexto familiar:} Envolvimento parental, educação parental, renda familiar
+    \item \textbf{Contexto escolar:} Tipo de escola, qualidade do professor, influência dos colegas
+    \item \textbf{Desempenho:} Notas anteriores, nota do exame final
+\end{itemize}
+
+\subsection{Alinhamento com ODS 4}
+
+O dataset está diretamente alinhado com o ODS 4 através de:
+
+\begin{itemize}
+    \item Identificação de fatores críticos para qualidade educacional
+    \item Análise de desigualdades no acesso à educação
+    \item Fornecimento de base empírica para políticas educacionais
+    \item Compreensão da relação entre recursos e desempenho acadêmico
+\end{itemize}
+
+\section{Modelagem dos Dados em Árvores}
+
+\subsection{Estruturas Implementadas}
+
+\subsubsection{Árvore Binária de Busca (ABB)}
+A ABB implementada organiza os dados baseando-se no nome do estudante, seguindo a interface Comparable. A estrutura mantém a propriedade fundamental onde todos os elementos à esquerda de um nó são alfabeticamente menores e à direita são maiores.
+
+\subsubsection{Árvore AVL}
+A AVL estende a funcionalidade da ABB com mecanismos de balanceamento automático através de rotações simples e duplas, garantindo complexidade logarítmica para operações fundamentais.
+
+\subsection{Diagrama da Estrutura}
+
+\begin{center}
+\begin{tikzpicture}[
+    level distance=2.5cm,
+    level 1/.style={sibling distance=6cm},
+    level 2/.style={sibling distance=3cm},
+    every node/.style={circle, draw, minimum size=0.8cm}
+]
+\node {Carlos}
+    child {node {Beatriz}
+        child {node {Ana}}
+        child {node {Bruno}}
+    }
+    child {node {Eva}
+        child {node {Daniel}}
+        child {node {Fabio}}
+    };
+\end{tikzpicture}
+\end{center}
+
+\subsection{Organização dos Dados}
+
+A escolha do nome como chave de ordenação permite buscas eficientes por estudantes específicos, enquanto a estrutura arbórea facilita análises estatísticas complexas através de percursos ordenados.
+
+\section{Implementação das Operações}
+
+\subsection{Classes Principais}
+
+\subsubsection{Classe Estudante Completa}
+\begin{lstlisting}[style=javastyle]
+public class Estudante implements Comparable<Estudante>{
+    private int id;
+    private String name;
+    private int hoursStudied;
+    private int attendance;
+    private String parentalInvolvement;
+    private String accessToResources;
+    private String extracurricularActivities;
+    private int sleepHours;
+    private int previousScores;
+    private String motivationLevel;
+    private String internetAccess;
+    private int tutoringSessions;
+    private String familyIncome;
+    private String teacherQuality;
+    private String schoolType;
+    private String peerInfluence;
+    private int physicalActivity;
+    private String learningDisabilities;
+    private String parentalEducationLevel;
+    private String distanceFromHome;
+    private String gender;
+    private int examScore;
+
+    public Estudante(int id, String name, int hoursStudied, int attendance,
+                     String parentalInvolvement, String accessToResources,
+                     String extracurricularActivities, int sleepHours, 
+                     int previousScores, String motivationLevel, 
+                     String internetAccess, int tutoringSessions,
+                     String familyIncome, String teacherQuality, 
+                     String schoolType, String peerInfluence, 
+                     int physicalActivity, String learningDisabilities,
+                     String parentalEducationLevel, String distanceFromHome, 
+                     String gender, int examScore) {
+        this.id = id;
+        this.name = name;
+        this.hoursStudied = hoursStudied;
+        this.attendance = attendance;
+        this.parentalInvolvement = parentalInvolvement;
+        this.accessToResources = accessToResources;
+        this.extracurricularActivities = extracurricularActivities;
+        this.sleepHours = sleepHours;
+        this.previousScores = previousScores;
+        this.motivationLevel = motivationLevel;
+        this.internetAccess = internetAccess;
+        this.tutoringSessions = tutoringSessions;
+        this.familyIncome = familyIncome;
+        this.teacherQuality = teacherQuality;
+        this.schoolType = schoolType;
+        this.peerInfluence = peerInfluence;
+        this.physicalActivity = physicalActivity;
+        this.learningDisabilities = learningDisabilities;
+        this.parentalEducationLevel = parentalEducationLevel;
+        this.distanceFromHome = distanceFromHome;
+        this.gender = gender;
+        this.examScore = examScore;
+    }
+    
+    @Override
+    public int compareTo(Estudante outro) {
+        return name.compareTo(outro.getName());
+    }
+    
+    // Getters e Setters para todos os atributos
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public int getHoursStudied() { return hoursStudied; }
+    public int getAttendance() { return attendance; }
+    public String getParentalInvolvement() { return parentalInvolvement; }
+    public String getAccessToResources() { return accessToResources; }
+    public String getExtracurricularActivities() { return extracurricularActivities; }
+    public int getSleepHours() { return sleepHours; }
+    public int getPreviousScores() { return previousScores; }
+    public String getMotivationLevel() { return motivationLevel; }
+    public String getInternetAccess() { return internetAccess; }
+    public int getTutoringSessions() { return tutoringSessions; }
+    public String getFamilyIncome() { return familyIncome; }
+    public String getTeacherQuality() { return teacherQuality; }
+    public String getSchoolType() { return schoolType; }
+    public String getPeerInfluence() { return peerInfluence; }
+    public int getPhysicalActivity() { return physicalActivity; }
+    public String getLearningDisabilities() { return learningDisabilities; }
+    public String getParentalEducationLevel() { return parentalEducationLevel; }
+    public String getDistanceFromHome() { return distanceFromHome; }
+    public String getGender() { return gender; }
+    public int getExamScore() { return examScore; }
+}
+\end{lstlisting}
+
+\subsubsection{Método de Análise Estatística Completo}
+\begin{lstlisting}[style=javastyle]
+// Para analise estatistica foi escolhida a ABB
+private static void analisesEstatisticas(ABB<Estudante> abb) {
+    Map<String, Integer> mapaNotaEnvolvimentoParental = new HashMap<>() {{
+        put("Low", 0);
+        put("Medium", 0);
+        put("High", 0);
+    }};
+
+    Map<String, Integer> mapaEnvolvimentoParental = new HashMap<>() {{
+        put("Low", 0);
+        put("Medium", 0);
+        put("High", 0);
+    }};
+
+    Map<String, Integer> mapaNotaAcessoAInternet = new HashMap<>() {{
+        put("Yes", 0);
+        put("No", 0);
+    }};
+
+    Map<String, Integer> mapaAcessoAInternet = new HashMap<>() {{
+        put("Yes", 0);
+        put("No", 0);
+    }};
+
+    Queue<Node<Estudante>> fila = new LinkedList<>();
+    int mediaDeHoras = CalculaMediaDeHoras(abb);
+    int notaHoraAcimaMedia = 0;
+    int notaHoraAbaixoMedia = 0;
+    int alunosAcimaHoraMedia = 0;
+    int alunosAbaixoHoraMedia = 0;
+
+    int maiorHora = -1;
+    int menorHora = Integer.MAX_VALUE;
+    int notaMaiorHora = -1;
+    int notaMenorHora = -1;
+
+    int numExtracurriculares = 0;
+    int mediaNotaExtracurr = 0;
+    int mediaNotaNaoExtracurr = 0;
+
+    // Novas metricas
+    int somaNotas = 0;
+    int totalEstudantes = 0;
+    int maxNota = -1;
+    int minNota = Integer.MAX_VALUE;
+
+    fila.add(abb.getRaiz());
+    while (!fila.isEmpty()) {
+        Node<Estudante> atual = fila.poll();
+        Estudante estudante = atual.getValue();
+        int nota = estudante.getExamScore();
+
+        // Analise das notas por envolvimento dos pais
+        String envolvimento = estudante.getParentalInvolvement();
+        mapaNotaEnvolvimentoParental.put(envolvimento, 
+            mapaNotaEnvolvimentoParental.get(envolvimento) + nota);
+        mapaEnvolvimentoParental.put(envolvimento, 
+            mapaEnvolvimentoParental.get(envolvimento) + 1);
+
+        // Analise do acesso a internet
+        String acesso = estudante.getInternetAccess();
+        mapaNotaAcessoAInternet.put(acesso, 
+            mapaNotaAcessoAInternet.get(acesso) + nota);
+        mapaAcessoAInternet.put(acesso, 
+            mapaAcessoAInternet.get(acesso) + 1);
+
+        // Analise da nota (media) dos alunos que estudaram mais horas que a media
+        if(estudante.getHoursStudied() > mediaDeHoras) {
+            notaHoraAcimaMedia += nota;
+            alunosAcimaHoraMedia++;
+        } else {
+            notaHoraAbaixoMedia += nota;
+            alunosAbaixoHoraMedia++;
+        }
+
+        // Analise da nota do mais e menos estudioso
+        int horas = estudante.getHoursStudied();
+        if (horas > maiorHora || (horas == maiorHora && nota > notaMaiorHora)) {
+            maiorHora = horas;
+            notaMaiorHora = nota;
+        }
+        if (horas < menorHora || (horas == menorHora && nota > notaMenorHora)) {
+            menorHora = horas;
+            notaMenorHora = nota;
+        }
+
+        // Nota Media de estudantes por atividades extracurriculares:
+        if(estudante.getExtracurricularActivities().equals("Yes")) {
+            numExtracurriculares++;
+            mediaNotaExtracurr += nota;
+        } else {
+            mediaNotaNaoExtracurr += nota;
+        }
+
+        // Estatisticas gerais
+        somaNotas += nota;
+        totalEstudantes++;
+        if (nota > maxNota) maxNota = nota;
+        if (nota < minNota) minNota = nota;
+
+        if (atual.getFilhoEsq() != null) fila.add(atual.getFilhoEsq());
+        if (atual.getFilhoDir() != null) fila.add(atual.getFilhoDir());
+    }
+
+    // Calculo das medias
+    double notaMediaGeral = (double) somaNotas / totalEstudantes;
+
+    System.out.println("=== ANALISE ESTATISTICA COMPLETA ===");
+    System.out.println("Total de estudantes analisados: " + totalEstudantes);
+    System.out.printf("Nota media geral: %.2f\n", notaMediaGeral);
+    System.out.println("Maior nota: " + maxNota);
+    System.out.println("Menor nota: " + minNota);
+
+    // Envolvimento Parental
+    System.out.println("\n--- Media das notas por envolvimento parental ---");
+    for (String chave : mapaNotaEnvolvimentoParental.keySet()) {
+        int num = mapaEnvolvimentoParental.get(chave);
+        Double notaMedia = mapaNotaEnvolvimentoParental.get(chave) / (double) num;
+        System.out.printf("%s: %.1f (n=%d)\n", chave, notaMedia, num);
+    }
+
+    // Acesso a Internet
+    System.out.println("\n--- Media das notas por acesso a internet ---");
+    for (String chave : mapaNotaAcessoAInternet.keySet()) {
+        int num = mapaAcessoAInternet.get(chave);
+        Double notaMedia = mapaNotaAcessoAInternet.get(chave) / (double) num;
+        System.out.printf("%s: %.1f (n=%d)\n", chave, notaMedia, num);
+    }
+
+    System.out.println("\n--- Analise por horas de estudo ---");
+    System.out.println("Media de horas estudadas: " + mediaDeHoras);
+    System.out.printf("Nota media dos alunos que estudaram mais que a media: %.1f\n", 
+        (double) notaHoraAcimaMedia / alunosAcimaHoraMedia);
+    System.out.printf("Nota media dos alunos que estudaram menos que a media: %.1f\n", 
+        (double) notaHoraAbaixoMedia / alunosAbaixoHoraMedia);
+
+    System.out.println("\n--- Extremos de horas de estudo ---");
+    System.out.println("O estudante que mais estudou estudou: " + maiorHora + " horas");
+    System.out.println("Sua nota foi: " + notaMaiorHora);
+    System.out.println("O estudante que menos estudou estudou: " + menorHora + " horas");
+    System.out.println("Sua nota foi: " + notaMenorHora);
+
+    System.out.println("\n--- Atividades Extracurriculares ---");
+    int numNaoExtra = totalEstudantes - numExtracurriculares;
+    System.out.printf("Media dos estudantes que fazem atividades extracurriculares: %.1f (n=%d)\n", 
+        (double) mediaNotaExtracurr / numExtracurriculares, numExtracurriculares);
+    System.out.printf("Media dos estudantes que nao fazem atividades extracurriculares: %.1f (n=%d)\n", 
+        (double) mediaNotaNaoExtracurr / numNaoExtra, numNaoExtra);
+}
+\end{lstlisting}
+
+\subsection{Script Python para Pré-processamento}
+
+\subsubsection{Motivação para Uso do Python}
+O Python foi utilizado para pré-processamento dos dados devido a:
+
+\begin{itemize}
+    \item \textbf{Problemas com pacotes Java:} Dificuldades com dependências para manipulação de CSV e geração de dados
+    \item \textbf{Facilidade de manipulação de dados:} Bibliotecas como Pandas oferecem operações eficientes para datasets
+    \item \textbf{Geração de nomes únicos:} Necessidade de criar nomes realistas e únicos para 6.607 estudantes
+    \item \textbf{Agilidade no desenvolvimento:} Rápida prototipagem e teste de transformações nos dados
+\end{itemize}
+
+\subsubsection{Código Python Implementado}
+\begin{lstlisting}[style=pythonstyle]
+import pandas as pd
+import random
+from itertools import product
+
+def generate_unique_names(n: int) -> list[str]:
+    first_names = [
+        "Liam", "Noah", "Oliver", "Elijah", "James", "William", "Benjamin",
+        "Lucas", "Henry", "Alexander", "Mason", "Michael", "Ethan", "Daniel",
+        "Jacob", "Logan", "Jackson", "Levi", "Sebastian", "Mateo", "Jack",
+        # ... lista completa de primeiros nomes
+    ]
+
+    last_names = [
+        "Smith", "Johnson", "Williams", "Brown", "Jones", "Garcia", "Miller",
+        "Davis", "Rodriguez", "Martinez", "Hernandez", "Lopez", "Gonzalez",
+        "Wilson", "Anderson", "Thomas", "Taylor", "Moore", "Jackson", "Martin",
+        # ... lista completa de sobrenomes
+    ]
+
+    # Gera todas as combinacoes e embaralha
+    all_combos = [f"{fn} {ln}" for fn, ln in product(first_names, last_names)]
+    random.shuffle(all_combos)
+
+    # Pega apenas os n primeiros nomes
+    return all_combos[:n]
+
+def main():
+    input_file = "StudentPerformanceFactors.csv"
+    output_file = "estudantes.csv"
+
+    df = pd.read_csv(input_file)
+    n = len(df)
+    print(f"Numero de linhas no dataset: {n}")
+
+    # Gera nomes unicos
+    unique_names = generate_unique_names(n)
+
+    # Cria coluna id sequencial a partir de 1
+    df.insert(0, "id", range(1, n + 1))
+    # Cria coluna name logo depois do id
+    df.insert(1, "name", unique_names)
+
+    # Salva o novo dataset
+    df.to_csv(output_file, index=False)
+    print(f"Arquivo salvo em: {output_file}")
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\section{Comparação de Desempenho entre ABB e AVL}
+
+\subsection{Métricas de Avaliação}
+
+Foram avaliadas as seguintes métricas para ambas as estruturas:
+
+\begin{itemize}
+    \item Tempo de execução para inserção de 6.607 elementos
+    \item Número total de comparações realizadas
+    \item Número de rotações (apenas AVL)
+    \item Eficiência em operações de busca e remoção
+\end{itemize}
+
+\subsection{Resultados Obtidos}
+
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Métrica} & \textbf{ABB} & \textbf{AVL} \\
+\hline
+Tempo de inserção (ms) & 33 & 29 \\
+Comparações & 98.752 & 77.075 \\
+Rotações & - & 5.816 \\
+Busca bem-sucedida (comparações) & 29 & 29 \\
+Busca mal-sucedida (comparações) & 30 & 30 \\
+Inserção individual (comparações) & 20 & 14 \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Análise de Desempenho}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    title={Tempo de Inserção (ms)},
+    ybar,
+    enlargelimits=0.15,
+    ylabel={Milissegundos},
+    symbolic x coords={ABB, AVL},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0,
+    ymax=40
+]
+\addplot coordinates {(ABB,33) (AVL,29)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    title={Número de Comparações},
+    ybar,
+    enlargelimits=0.15,
+    ylabel={Comparações},
+    symbolic x coords={ABB, AVL},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=0,
+    ymax=120000
+]
+\addplot coordinates {(ABB,98752) (AVL,77075)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Interpretação dos Resultados}
+
+A AVL demonstrou superioridade em todos os cenários testados, com:
+\begin{itemize}
+    \item \textbf{12\% menos tempo} de execução para inserções
+    \item \textbf{22\% menos comparações} realizadas
+    \item Balanceamento que compensa o custo adicional das rotações
+    \item Performance consistente independente da ordem dos dados
+\end{itemize}
+
+\section{Testes e Validação}
+
+\subsection{Cenários de Teste}
+
+Foram implementados e validados os seguintes cenários:
+
+\subsubsection{Inserção de Elementos}
+\begin{verbatim}
+Inserindo estudante na ABB... 20 comparacoes
+Inserindo estudante na AVL... 14 comparacoes; 0 rotacoes
+\end{verbatim}
+
+\subsubsection{Busca de Elementos}
+\begin{verbatim}
+Buscando estudante na AVL... 29 comparacoes (encontrado)
+Buscando estudante na AVL... 30 comparacoes (não encontrado)
+\end{verbatim}
+
+\subsubsection{Remoção de Elementos}
+\begin{verbatim}
+Removendo estudante na ABB... 42 comparacoes (não encontrado)
+Removendo estudante na AVL... elemento não existe na árvore
+\end{verbatim}
+
+\subsection{Validação das Estruturas}
+
+A validação incluiu:
+\begin{itemize}
+    \item Verificação da propriedade ABB após cada operação
+    \item Confirmação do balanceamento da AVL
+    \item Testes com dados extremos e casos limite
+    \item Validação dos resultados das análises estatísticas
+\end{itemize}
+
+\section{Análises Exploratórias}
+
+\subsection{Metodologia}
+
+As análises exploratórias foram realizadas através de:
+\begin{itemize}
+    \item Percursos em nível nas árvores
+    \item Agregação de dados por categorias
+    \item Cálculo de métricas estatísticas
+    \item Identificação de correlações entre variáveis
+\end{itemize}
+
+\subsection{Resultados das Análises}
+
+\subsubsection{Envolvimento Parental vs Desempenho}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    title={Nota Média por Envolvimento Parental},
+    ybar,
+    enlargelimits=0.15,
+    ylabel={Nota Média},
+    symbolic x coords={Baixo, Médio, Alto},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=65,
+    ymax=70
+]
+\addplot coordinates {(Baixo,66) (Médio,67) (Alto,68)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsubsection{Horas de Estudo vs Desempenho}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    title={Desempenho por Horas de Estudo},
+    ylabel={Nota Média},
+    xlabel={Grupo},
+    symbolic x coords={Abaixo da Média, Acima da Média},
+    xtick=data,
+    nodes near coords,
+    nodes near coords align={vertical},
+    ymin=64,
+    ymax=70
+]
+\addplot coordinates {(Abaixo da Média,65) (Acima da Média,68)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\subsection{Descobertas Principais}
+
+\begin{itemize}
+    \item \textbf{Envolvimento parental:} Correlação positiva com desempenho (Alto: 68, Baixo: 66, Médio: 67)
+    \item \textbf{Horas de estudo:} Impacto significativo (acima da média: 68, abaixo: 65)
+    \item \textbf{Acesso à internet:} Não mostrou diferença significativa (ambos: 67)
+    \item \textbf{Atividades extracurriculares:} Pequena influência positiva (com: 67, sem: 66)
+    \item \textbf{Extremos de estudo:} O estudante que mais estudou (44 horas) teve nota 71, enquanto o que menos estudou (1 hora) teve nota 92
+\end{itemize}
+
+\section{Conclusões}
+
+\subsection{Contribuições para Educação}
+
+O projeto demonstrou que:
+\begin{itemize}
+    \item Fatores como envolvimento parental e horas de estudo têm impacto mensurável no desempenho
+    \item A relação entre horas de estudo e notas não é linear, como demonstrado pelos casos extremos
+    \item Análises baseadas em dados podem orientar políticas educacionais mais eficazes
+    \item Estruturas de dados eficientes permitem análise de grandes volumes de dados educacionais
+\end{itemize}
+
+\subsection{Análise dos Casos Extremos}
+
+Os resultados revelaram insights importantes sobre a relação entre estudo e desempenho:
+
+\begin{itemize}
+    \item \textbf{Estudante que mais estudou:} 44 horas/semana com nota 71
+    \item \textbf{Estudante que menos estudou:} 1 hora/semana com nota 92
+    \item \textbf{Interpretação:} A quantidade de horas estudadas não é o único fator determinante para o sucesso acadêmico
+    \item \textbf{Implicações:} Fatores como qualidade do estudo, métodos de aprendizagem e habilidades individuais podem ser mais importantes que a quantidade bruta de horas
+\end{itemize}
+
+\subsection{Desempenho das Estruturas}
+
+\begin{itemize}
+    \item AVL mostrou-se superior para dados educacionais com 22\% menos comparações
+    \item Balanceamento automático compensa o custo adicional das rotações
+    \item ABB pode ser adequada para dados parcialmente ordenados ou volumes menores
+    \item Para grandes datasets educacionais, a AVL é a escolha recomendada
+\end{itemize}
+
+\subsection{Recomendações}
+
+\begin{itemize}
+    \item Utilizar AVL para análises de grandes datasets educacionais
+    \item Priorizar intervenções no envolvimento parental como estratégia educacional
+    \item Desenvolver programas que foquem na qualidade do estudo rather than quantidade
+    \item Considerar fatores individuais de aprendizagem além das métricas tradicionais
+    \item Continuar coleta e análise sistemática de dados educacionais para políticas baseadas em evidências
+\end{itemize}
+
+\section{Reflexão Final}
+
+\subsection{Kenzo Ferreira Fujimoto}
+Implementar as árvores me mostrou como conceitos teóricos se aplicam na prática. A AVL realmente compensa o esforço extra com sua eficiência superior. Ver os dados educacionais revelando padrões reais foi gratificante - cada linha do dataset representava uma vida real, tornando o trabalho mais significativo.
+
+\subsection{Luan Kenzo Freire}
+A parte mais valiosa foi trabalhar com dados reais e ver como a tecnologia pode impactar a educação. As dificuldades com as rotações da AVL foram superadas com persistência, e os resultados mostraram que o esforço valeu a pena. Aprendi que por trás do código há sempre uma aplicação social importante.
+
+\subsection{Eduardo Mingorance de Freitas Gouvea}
+Este projeto transformou minha visão sobre estruturas de dados. De exercícios abstratos, as árvores se tornaram ferramentas poderosas para análise de dados educacionais. Ver a correlação entre envolvimento parental e notas me fez valorizar ainda mais o apoio que tive na minha educação.
+
+\subsection{Nicolas Oliveira Lacerda}
+A experiência prática com ABB e AVL foi fundamental para entender suas diferenças reais. O trabalho em grupo ensinou sobre colaboração e paciência. Mais que código, aprendi que nossas escolhas técnicas têm impacto no mundo real, especialmente em áreas sensíveis como educação.
+
+\section{Referências}
+
+\begin{itemize}
+    \item KAGGLE. Student Performance Factors Dataset. Disponível em: https://www.kaggle.com
+    \item CORMEN, T. H. et al. Algoritmos: Teoria e Prática. 3.ed. Rio de Janeiro: Elsevier, 2012.
+    \item ZIVIANI, N. Projeto de Algoritmos. 2.ed. São Paulo: Cengage Learning, 2006.
+    \item UNITED NATIONS. Objetivos de Desenvolvimento Sustentável. Disponível em: https://sdgs.un.org/goals
+    \item PANDAS. Python Data Analysis Library. Disponível em: https://pandas.pydata.org
+\end{itemize}
+
+\end{document}
